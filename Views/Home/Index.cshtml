@@ -1,0 +1,36 @@
+﻿@using RandomUserResponse.Models
+@model PaginationViewModel<UserViewModel>
+
+@{
+    ViewData["Title"] = "Usuarios aleatorios";
+}
+
+<h1 class="mb-4 text-center">@ViewData["Title"]</h1>
+
+<div class="row">
+    @if (Model.Items.Any())
+    {
+        @foreach (var user in Model.Items)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <img src="@user.MediumImage" class="card-img-top" alt="@user.FullName" />
+                    <div class="card-body">
+                        <h5 class="card-title">@user.FullName</h5>
+                        <p class="card-text">@user.Email<br />@user.Country</p>
+                        <a href="@Url.Action("Detail", "Users", new { id = user.Id, page = Model.Page, pageSize = Model.PageSize })" class="btn btn-primary">Ver detalle</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <p class="text-center">No se encontraron usuarios.</p>
+        </div>
+    }
+</div>
+
+<!-- Paginación -->
+@await Html.PartialAsync("_PaginationPartial", Model)

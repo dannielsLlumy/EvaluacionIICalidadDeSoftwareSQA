@@ -1,0 +1,22 @@
+﻿@using RandomUserResponse.Models
+@model PaginationViewModel<UserViewModel>
+
+<nav aria-label="Paginación">
+    <ul class="pagination justify-content-center mt-3">
+        <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+            <a class="page-link" href="@Url.Action("Index", "Users", new { page = Model.Page - 1, pageSize = Model.PageSize })">Anterior</a>
+        </li>
+
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            var active = i == Model.Page ? "active" : "";
+            <li class="page-item @active">
+                <a class="page-link" href="@Url.Action("Index", "Users", new { page = i, pageSize = Model.PageSize })">@i</a>
+            </li>
+        }
+
+        <li class="page-item @(Model.HasNext ? "" : "disabled")">
+            <a class="page-link" href="@Url.Action("Index", "Users", new { page = Model.Page + 1, pageSize = Model.PageSize })">Siguiente</a>
+        </li>
+    </ul>
+</nav>
